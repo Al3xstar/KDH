@@ -2,16 +2,17 @@
 
 (function () {
   const IMG = [
-    "https://www.image2url.com/r2/default/images/1785784031351-1c175e6d-55a2-4518-9c55-b176180f3ba9.png",
-    "https://www.image2url.com/r2/default/images/1785784064177-d0473d13-17f7-4dd5-a6b5-62a5d0b05960.png",
-    "https://www.image2url.com/r2/default/images/1785784092063-48dc414d-91ea-496a-85ff-6a92e60f6ea0.png"
+    "https://www.image2url.com/r2/default/images/1787735398561-17eedead-55c5-4ce2-83e7-c8ec793e6c32.png",
+    "https://www.image2url.com/r2/default/images/1787735433208-2d328b55-e780-4720-b756-c9acd8839d98.png",
+    "https://www.image2url.com/r2/default/images/1787735457858-0b628587-2a19-4419-a22d-3e85bd4a20ac.png",
+    "https://www.image2url.com/r2/default/images/1787735486277-3dce1204-6617-4176-9df1-6bc9f955698b.png"
   ];
 
   const DELAY_KEY = "popup_delay_1h";
   const SLIDER_INTERVAL = 7000;
-  const STYLE_ID = "kudahoki88-popup-style-v3-bottom-center";
-  const POPUP_ID = "kudahoki88-popup";
-  const OVERLAY_ID = "kudahoki88-popup-overlay";
+  const STYLE_ID = "kdh-popup-style-v3-bottom-center";
+  const POPUP_ID = "kdh-popup";
+  const OVERLAY_ID = "kdh-popup-overlay";
 
   let popupCreated = false;
   let currentIndex = 0;
@@ -98,17 +99,17 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      @keyframes kudahoki88FadeIn {
+      @keyframes kdhFadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
       }
 
-      @keyframes kudahoki88FadeOut {
+      @keyframes kdhFadeOut {
         from { opacity: 1; }
         to { opacity: 0; }
       }
 
-      @keyframes kudahoki88PopupEnterFromBottomV3 {
+      @keyframes kdhPopupEnterFromBottomV3 {
         from {
           transform: translate3d(0, 115vh, 0);
           opacity: 0;
@@ -119,7 +120,7 @@
         }
       }
 
-      @keyframes kudahoki88PopupExitToBottomV3 {
+      @keyframes kdhPopupExitToBottomV3 {
         from {
           transform: translate3d(0, 0, 0);
           opacity: 1;
@@ -130,7 +131,7 @@
         }
       }
 
-      @keyframes kudahoki88Shine {
+      @keyframes kdhShine {
         0% { left: -40%; }
         100% { left: 125%; }
       }
@@ -147,11 +148,11 @@
           );
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        animation: kudahoki88FadeIn .35s ease forwards;
+        animation: kdhFadeIn .35s ease forwards;
       }
 
       #${OVERLAY_ID}.fade-out {
-        animation: kudahoki88FadeOut .35s ease forwards;
+        animation: kdhFadeOut .35s ease forwards;
       }
 
       #${POPUP_ID} {
@@ -170,7 +171,7 @@
         transform: translate3d(0, 115vh, 0);
         opacity: 0;
         animation:
-          kudahoki88PopupEnterFromBottomV3 .82s
+          kdhPopupEnterFromBottomV3 .82s
           cubic-bezier(.22, .86, .32, 1)
           forwards;
         will-change: transform, opacity;
@@ -178,13 +179,13 @@
 
       #${POPUP_ID}.exit-down-v3 {
         animation:
-          kudahoki88PopupExitToBottomV3 .72s
+          kdhPopupExitToBottomV3 .72s
           cubic-bezier(.55, .05, .25, 1)
           forwards;
         pointer-events: none;
       }
 
-      #kudahoki88-popup-box {
+      #kdh-popup-box {
         position: relative;
         animation: none;
         filter: none !important;
@@ -193,7 +194,7 @@
         border: none !important;
       }
 
-      #kudahoki88-close {
+      #kdh-close {
         position: absolute;
         top: -12px;
         right: -12px;
@@ -219,7 +220,7 @@
           0 0 16px rgba(212, 175, 55, .72);
       }
 
-      #kudahoki88-image-stage {
+      #kdh-image-stage {
         position: relative;
         display: grid;
         place-items: center;
@@ -229,8 +230,8 @@
         background: transparent !important;
       }
 
-      #kudahoki88-popup-img,
-      #kudahoki88-popup-img-next {
+      #kdh-popup-img,
+      #kdh-popup-img-next {
         grid-area: 1 / 1;
         display: block;
         max-width: 92vw;
@@ -246,14 +247,14 @@
         will-change: transform, opacity;
       }
 
-      #kudahoki88-popup-img {
+      #kdh-popup-img {
         position: relative;
         z-index: 1;
         opacity: 1;
         transform: translateX(0);
       }
 
-      #kudahoki88-popup-img-next {
+      #kdh-popup-img-next {
         position: relative;
         z-index: 2;
         opacity: 0;
@@ -261,7 +262,7 @@
         pointer-events: none;
       }
 
-      #kudahoki88-popup-img-next.slide-rtl {
+      #kdh-popup-img-next.slide-rtl {
         opacity: 1;
         transform: translateX(0);
         transition:
@@ -269,7 +270,7 @@
           opacity .3s ease;
       }
 
-      #kudahoki88-popup-img.slide-old-left {
+      #kdh-popup-img.slide-old-left {
         opacity: .28;
         transform: translateX(-18%);
         transition:
@@ -277,7 +278,7 @@
           opacity .55s ease;
       }
 
-      .kudahoki88-nav {
+      .kdh-nav {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
@@ -301,15 +302,15 @@
           0 0 14px rgba(212, 175, 55, .55);
       }
 
-      #kudahoki88-prev {
+      #kdh-prev {
         left: 8px;
       }
 
-      #kudahoki88-next {
+      #kdh-next {
         right: 8px;
       }
 
-      #kudahoki88-dots {
+      #kdh-dots {
         position: absolute;
         left: 50%;
         bottom: 10px;
@@ -324,7 +325,7 @@
         background: rgba(0, 0, 0, .25);
       }
 
-      .kudahoki88-dot {
+      .kdh-dot {
         width: 8px;
         height: 8px;
         min-width: 8px;
@@ -338,13 +339,13 @@
           background .2s ease;
       }
 
-      .kudahoki88-dot.active {
+      .kdh-dot.active {
         background: #d4af37;
         transform: scale(1.3);
         box-shadow: 0 0 10px #d4af37;
       }
 
-      #kudahoki88-title {
+      #kdh-title {
         font-weight: 900;
         font-size: 16px;
         color: #f7e7a9;
@@ -354,19 +355,19 @@
           0 0 25px rgba(212, 175, 55, .55);
       }
 
-      .kudahoki88-gif-row {
+      .kdh-gif-row {
         display: flex;
         gap: 10px;
         justify-content: center;
         align-items: center;
       }
 
-      .kudahoki88-gif-box {
+      .kdh-gif-box {
         position: relative;
         width: 90px;
       }
 
-      .kudahoki88-gif-box img {
+      .kdh-gif-box img {
         display: block;
         width: 100%;
         border-radius: 12px;
@@ -375,7 +376,7 @@
           0 0 10px rgba(212, 175, 55, .38);
       }
 
-      .kudahoki88-btn-row {
+      .kdh-btn-row {
         width: 310px;
         display: flex;
         flex-wrap: wrap;
@@ -385,8 +386,8 @@
         margin-top: 2px;
       }
 
-      .kudahoki88-btn,
-      .kudahoki88-ok {
+      .kdh-btn,
+      .kdh-ok {
         position: relative;
         overflow: hidden;
         cursor: pointer;
@@ -398,7 +399,7 @@
           filter .18s ease;
       }
 
-      .kudahoki88-btn {
+      .kdh-btn {
         width: 148px;
         padding: 12px 0;
         border-radius: 15px;
@@ -422,7 +423,7 @@
           inset 0 1px 0 rgba(255, 255, 255, .2);
       }
 
-      .kudahoki88-ok {
+      .kdh-ok {
         width: 120px;
         padding: 11px 0;
         border-radius: 14px;
@@ -443,19 +444,19 @@
           inset 0 1px 0 rgba(255, 255, 255, .2);
       }
 
-      .kudahoki88-btn:hover,
-      .kudahoki88-ok:hover {
+      .kdh-btn:hover,
+      .kdh-ok:hover {
         transform: scale(1.045);
         filter: brightness(1.18);
       }
 
-      .kudahoki88-btn:active,
-      .kudahoki88-ok:active {
+      .kdh-btn:active,
+      .kdh-ok:active {
         transform: scale(.96);
       }
 
-      .kudahoki88-btn::before,
-      .kudahoki88-ok::before {
+      .kdh-btn::before,
+      .kdh-ok::before {
         content: "";
         position: absolute;
         top: 0;
@@ -470,7 +471,7 @@
             rgba(255, 255, 255, 0)
           );
         transform: skewX(-25deg);
-        animation: kudahoki88Shine 2s infinite;
+        animation: kdhShine 2s infinite;
       }
 
       @media (max-width: 768px) {
@@ -478,29 +479,29 @@
           gap: 8px;
         }
 
-        #kudahoki88-image-stage,
-        #kudahoki88-popup-img,
-        #kudahoki88-popup-img-next {
+        #kdh-image-stage,
+        #kdh-popup-img,
+        #kdh-popup-img-next {
           max-width: 94vw;
           max-height: 55vh;
         }
 
-        .kudahoki88-gif-box {
+        .kdh-gif-box {
           width: 78px;
         }
 
-        .kudahoki88-btn-row {
+        .kdh-btn-row {
           width: 310px;
           gap: 8px;
         }
 
-        .kudahoki88-btn {
+        .kdh-btn {
           width: 148px;
           font-size: 12px;
           padding: 11px 0;
         }
 
-        .kudahoki88-ok {
+        .kdh-ok {
           width: 115px;
           font-size: 13px;
           padding: 10px 0;
@@ -536,30 +537,30 @@
     popup.id = POPUP_ID;
 
     popup.innerHTML = `
-      <div id="kudahoki88-popup-box">
+      <div id="kdh-popup-box">
 
-        <div id="kudahoki88-close" title="Tutup">
+        <div id="kdh-close" title="Tutup">
           ✕
         </div>
 
         <button
           type="button"
-          class="kudahoki88-nav"
-          id="kudahoki88-prev"
+          class="kdh-nav"
+          id="kdh-prev"
           aria-label="Gambar sebelumnya"
         >
           ‹
         </button>
 
-        <div id="kudahoki88-image-stage">
+        <div id="kdh-image-stage">
           <img
-            id="kudahoki88-popup-img"
+            id="kdh-popup-img"
             src="${IMG[0]}"
             alt="Dirgahayu Indonesia Slide 1"
           >
 
           <img
-            id="kudahoki88-popup-img-next"
+            id="kdh-popup-img-next"
             src=""
             alt=""
             aria-hidden="true"
@@ -568,37 +569,37 @@
 
         <button
           type="button"
-          class="kudahoki88-nav"
-          id="kudahoki88-next"
+          class="kdh-nav"
+          id="kdh-next"
           aria-label="Gambar berikutnya"
         >
           ›
         </button>
 
-        <div id="kudahoki88-dots"></div>
+        <div id="kdh-dots"></div>
       </div>
 
-      <div id="kudahoki88-title">
+      <div id="kdh-title">
         DIRGAHAYU INDONESIA
       </div>
 
-      <div class="kudahoki88-gif-row">
+      <div class="kdh-gif-row">
 
-        <div class="kudahoki88-gif-box">
+        <div class="kdh-gif-box">
           <img
             src="https://www.image2url.com/r2/default/gifs/1776202907511-66e0b111-777d-4ebe-913e-e96b5c3cbe5f.gif"
             alt="Starlight Princess"
           >
         </div>
 
-        <div class="kudahoki88-gif-box">
+        <div class="kdh-gif-box">
           <img
             src="https://www.image2url.com/r2/default/gifs/1784829809669-8e602d39-2842-4aa9-97c3-48381ca2780f.gif"
             alt="Dirgahayu Indonesia"
           >
         </div>
 
-        <div class="kudahoki88-gif-box">
+        <div class="kdh-gif-box">
           <img
             src="https://www.image2url.com/r2/default/gifs/1776203611749-4994e8c2-bf51-4a8e-8d21-1a0732c86ff7.gif"
             alt="Lucky Neko"
@@ -607,10 +608,10 @@
 
       </div>
 
-      <div class="kudahoki88-btn-row">
+      <div class="kdh-btn-row">
 
         <a
-          class="kudahoki88-btn"
+          class="kdh-btn"
           href="https://goviplink.live/livescore"
           target="_blank"
           rel="noopener noreferrer"
@@ -619,7 +620,7 @@
         </a>
 
         <a
-          class="kudahoki88-btn"
+          class="kdh-btn"
           href="https://goviplink.live/rtp-kudahoki88"
           target="_blank"
           rel="noopener noreferrer"
@@ -629,8 +630,8 @@
 
         <button
           type="button"
-          class="kudahoki88-ok"
-          id="kudahoki88-ok"
+          class="kdh-ok"
+          id="kdh-ok"
         >
           OK
         </button>
@@ -642,13 +643,13 @@
     document.body.appendChild(popup);
 
     const sliderImage =
-      document.getElementById("kudahoki88-popup-img");
+      document.getElementById("kdh-popup-img");
 
     const nextSliderImage =
-      document.getElementById("kudahoki88-popup-img-next");
+      document.getElementById("kdh-popup-img-next");
 
     const dotsContainer =
-      document.getElementById("kudahoki88-dots");
+      document.getElementById("kdh-dots");
 
     /* ==============================
        DOT SLIDER
@@ -662,7 +663,7 @@
 
         dot.type = "button";
         dot.className =
-          "kudahoki88-dot" +
+          "kdh-dot" +
           (imageIndex === currentIndex ? " active" : "");
 
         dot.setAttribute(
@@ -844,25 +845,25 @@
     ============================== */
 
     document
-      .getElementById("kudahoki88-next")
+      .getElementById("kdh-next")
       .addEventListener("click", function () {
         nextSlide();
         resetSliderTimer();
       });
 
     document
-      .getElementById("kudahoki88-prev")
+      .getElementById("kdh-prev")
       .addEventListener("click", function () {
         previousSlide();
         resetSliderTimer();
       });
 
     document
-      .getElementById("kudahoki88-close")
+      .getElementById("kdh-close")
       .addEventListener("click", closePopup);
 
     document
-      .getElementById("kudahoki88-ok")
+      .getElementById("kdh-ok")
       .addEventListener("click", closePopup);
 
     renderDots();
